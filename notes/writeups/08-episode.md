@@ -35,6 +35,13 @@ The Machine lost Kilby and Kristin on a single vote and scored **+3**, finishing
 
 **Jelly** scored **+11** (survive plus a successful idol play) and sits on **four** teams: Ryan, Will, Jarrard and Matt-I'm. That's **44 points** from one castaway in one night, more than a quarter of the league's **166** total.
 
+## ⚖️ Two rulings from the booth
+
+This episode had two scoring calls nobody had faced yet. Here's how they went, and why. For the record: Jarrard reviewed both and **didn't change either call.**
+
+- **Kristin's tethered idol: no −5.** The "goes home with an idol" penalty is for someone who's voted out sitting on an idol that could have saved them. Kristin's idol could only ever be played on someone else, and she'd already handed it to Sharonda to hold. She wasn't holding it, and it couldn't have saved her. No penalty. Sharonda doesn't get points for holding it either, because she can't play it.
+- **Cristian's Shot in the Dark: +4.** It came back *safe* and cancelled a vote. Without it, the vote is a tie. That's an advantage used with real effect, which is exactly what the "plays an advantage that works" rule is for. Earlier Shots in the Dark came back *not safe* and scored nothing; this one worked.
+
 ## Next week
 
 Ten left. Carter is still sitting on Rob's old idol, Devin still has an extra vote, and nobody knows yet whether pairs are over.
