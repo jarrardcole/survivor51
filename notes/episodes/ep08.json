@@ -1,0 +1,25 @@
+{
+ "ep": 8,
+ "title": "Load the Ark, Two by Two",
+ "scores": {
+  "carter":   { "survives": true },
+  "cristian": { "survives": true, "findAdvantage": true, "playAdvantage": true },
+  "devin":    { "survives": true },
+  "eric":     { "survives": true, "findAdvantage": true },
+  "jelly":    { "survives": true, "playIdol": true },
+  "lewis":    { "survives": true, "immunityWin": true },
+  "sharonda": { "survives": true, "immunityWin": true },
+  "maggie":   { "survives": true },
+  "mike":     { "survives": true },
+  "thien-an": { "survives": true }
+ },
+ "eliminated": [ { "id": "kilby", "type": "voted" }, { "id": "kristin", "type": "voted" } ],
+ "notes": "Double Duo twist: pairs competed and one pair was voted out together. Pairs: Devin/Jelly, Kristin/Kilby, Thien An/Eric, Carter/Cristian, Lewis/Sharonda, Mike/Maggie. Lewis & Sharonda won immunity (+5 each) and a spaghetti reward (took Kristin and Jelly). Cristian sent on journey: lost his vote, earned it back plus an extra vote (findAdvantage +3); gave the extra vote to Eric (findAdvantage +3, Maggie Ep 3/5 precedent), who did not use it. Tribal (all 12): Jelly played her idol for herself and Devin, negating 8 votes (playIdol +8). Cristian's Shot in the Dark read Safe for him and Carter, negating Jelly's 1 vote (playAdvantage +4: used with effect; without it the count was 1-1). Kristin's Shot in the Dark read Not Safe. Devin's single vote eliminated Kristin and Kilby (jurors 2 and 3). Devin's extra vote apparently unused. Carter still holds Rob's idol. DRAFT: Kristin's tethered idol. One source (fandom-derived) says she handed it to Sharonda before Tribal and it stays live with Sharonda; Wikipedia, Paramount+ and Yahoo don't mention it. idolPocket -5 for Kristin NOT applied pending Jarrard's ruling. No points to Sharonda for holding it. No tribe changes.",
+ "sources": [
+  "https://en.wikipedia.org/wiki/Survivor_51",
+  "https://www.paramountplus.com/sneak-peak/survivor-season-51-episode-8-recap/",
+  "https://www.yahoo.com/entertainment/tv/articles/live-got-voted-off-survivor-014624185.html",
+  "https://www.thesfnews.com/survivor-51-recap-load-the-ark-two-by-two/104517",
+  "https://www.goldderby.com/reality-tv/2026/survivor-51-episode-8-recap-jeff-probst-double-duo-twist/"
+ ]
+}
