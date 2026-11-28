@@ -1,7 +1,7 @@
 # Survivor: 🌈 Brooklyn (Survivor 51 Fantasy League)
 
 Status: Active
-Next: Draft done Sep 30 (10 players × 4 rounds, Machine playing). Weekly scheduled task `survivor-51-weekly-scoring` (Thu 6am PT = 9am ET) scores each episode and publishes the Commissioner's Notes. Start the merge draft by hand when the show merges. The Machine is built and put to a league vote (sign-up + homepage).
+Next: Episodes 2–10 scored and written up (Nov 28). Open question: Carter "survives" at Ep 10 Tribal 1 (notes/episodes/ep10-summary.md). Weekly task scores Ep 11+ (Dec 2).
 
 ## What it is
 Season 51 of the friends' Survivor fantasy league (Season 50 lives in `fun/survivor-draft`, repo `survivor50`).

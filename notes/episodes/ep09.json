@@ -1,0 +1,25 @@
+{
+ "ep": 9,
+ "title": "Wilder Than a Cat in a Bathtub",
+ "scores": {
+  "carter":   { "survives": true, "immunityWin": true },
+  "cristian": { "survives": true },
+  "devin":    { "survives": true },
+  "eric":     { "survives": true },
+  "jelly":    { "survives": true },
+  "maggie":   { "survives": true },
+  "mike":     { "survives": true },
+  "sharonda": { "survives": true },
+  "thien-an": { "survives": true }
+ },
+ "eliminated": [ { "id": "lewis", "type": "other" } ],
+ "notes": "Reward (schoolyard-pick teams): Mike, Devin, Eric, Thien An, Lewis won helicopter tour + fried chicken (no points). Individual immunity: Carter (endurance, outlasted Lewis ~31 min) +5. Devin built a fake idol from Jelly's old idol wrapping, planted it for Maggie, ended up 'finding' it himself; Maggie refused it. Fake idol = no points. Eric handed Cristian's expired/unused extra vote back (no value; Cristian already got +3 for it in Ep 8) = no points. Tribal (all 10 attended): Million-Dollar Coin Flip offered before the vote. Lewis volunteered (Devin and Cristian considered it), called fire, landed water: eliminated immediately, NO VOTE was held. Lewis = juror 3, type 'other' (not a quit: he took a game-offered gamble). All 9 others attended Tribal and were not eliminated -> survives +3. No idols or advantages played, no Shot in the Dark. Lewis held no idol. Carter still holds Rob's idol. No tribe changes.",
+ "sources": [
+  "https://en.wikipedia.org/wiki/Survivor_51",
+  "https://www.paramountplus.com/sneak-peak/survivor-season-51-episode-9-recap/",
+  "https://www.yahoo.com/entertainment/articles/live-got-voted-off-survivor-015605403.html",
+  "https://www.tvline.com/2321216/survivor-51-recap-episode-9-lewis-voted-out-coin-flip/",
+  "https://dknetwork.draftkings.com/?p=478885",
+  "https://www.yahoo.com/entertainment/tv/reviews/articles/why-wasnt-vote-tribal-council-012838683.html"
+ ]
+}
