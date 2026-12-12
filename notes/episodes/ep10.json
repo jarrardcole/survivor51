@@ -2,22 +2,54 @@
  "ep": 10,
  "title": "Sorting Hogs",
  "scores": {
-  "mike":     { "survives": true, "immunityWin": true },
-  "cristian": { "survives": true, "immunityWin": true },
-  "devin":    { "survives": true },
-  "eric":     { "survives": true },
-  "jelly":    { "survives": true },
-  "sharonda": { "survives": true },
-  "thien-an": { "survives": true },
-  "carter":   { "idolPocket": true }
+  "mike": {
+   "survives": true,
+   "immunityWin": true
+  },
+  "cristian": {
+   "survives": true,
+   "immunityWin": true,
+   "findIdol": true
+  },
+  "devin": {
+   "survives": true
+  },
+  "eric": {
+   "survives": true
+  },
+  "jelly": {
+   "survives": true
+  },
+  "sharonda": {
+   "survives": true
+  },
+  "thien-an": {
+   "survives": true
+  },
+  "carter": {
+   "survives": true
+  }
  },
- "eliminated": [ { "id": "maggie", "type": "voted" }, { "id": "carter", "type": "voted" } ],
- "notes": "Aired Nov 25 (not pre-empted). Double Tribal. Immunity 1 (endurance): Mike +5 (also won PB&J reward, shared with Cristian, Maggie, Sharonda). Tribal 1 (all 9): Maggie out 7-1-1 (Maggie voted Jelly, Thien An voted Devin, seven on Maggie); juror 4. Immunity 2 (block stacking): Cristian +5, beat Thien An. Tribal 2 (all 8): Carter out 5-2-1 (Mike, Eric, Devin, Jelly, Sharonda on Carter; Carter and Cristian on Thien An; Thien An on Mike); juror 5. Carter declined to play Rob's idol and left with it unplayed -> idolPocket -5. Survives +3 to the seven who attended both Tribals and were not eliminated (once per episode). Carter attended Tribal 1 and survived it but was eliminated at Tribal 2: no survives (score-episode.js rejects survives + eliminated in one episode) -- flagged for Jarrard. No other idols/advantages found or played; no Shot in the Dark. Maggie held nothing known. Devin's Ep 9 fake idol not played. No tribe changes.",
+ "eliminated": [
+  {
+   "id": "maggie",
+   "type": "voted"
+  },
+  {
+   "id": "carter",
+   "type": "voted"
+  }
+ ],
+ "notes": "Aired Nov 25 (not pre-empted). Double Tribal. Immunity 1 (endurance): Mike +5 (also won PB&J reward, shared with Cristian, Maggie, Sharonda). Tribal 1 (all 9): Maggie out 7-1-1 (Maggie voted Jelly, Thien An voted Devin, seven on Maggie); juror 4. Immunity 2 (block stacking): Cristian +5, beat Thien An. Tribal 2 (all 8): Carter out 5-2-1 (Mike, Eric, Devin, Jelly, Sharonda on Carter; Carter and Cristian on Thien An; Thien An on Mike); juror 5. CORRECTED Dec 12: Carter had handed Rob's idol to Cristian just before Tribal (deleted scene shown as a flashback at the start of Ep 11; Probst Field Notes), so Carter went home WITHOUT an idol -> no idolPocket. Cristian came to possess it this episode -> findIdol +3. Survives +3 to the seven who attended both Tribals and were not eliminated (once per episode). Carter attended Tribal 1 and survived it, then was eliminated at Tribal 2: survives +3 (Jarrard's ruling Dec 12: surviving the first Tribal of a double Tribal earns +3). No other idols/advantages found or played; no Shot in the Dark. Maggie held nothing known. Devin's Ep 9 fake idol not played. No tribe changes.",
  "sources": [
   "https://www.yahoo.com/entertainment/articles/live-got-voted-off-survivor-012928853.html",
   "https://www.yahoo.com/entertainment/tv/reviews/articles/survivor-51-episode-10-sorting-002028779.html",
   "https://www.yahoo.com/entertainment/tv/reviews/articles/survivor-51-episode-10-recap-023000320.html",
   "https://www.comingsoon.net/tv/news/2231102-survivor-51-episode-10-maggie-nestor-carter-krull-eliminated",
-  "https://en.wikipedia.org/wiki/Survivor_51"
- ]
+  "https://en.wikipedia.org/wiki/Survivor_51",
+  "https://www.paramountplus.com/sneak-peak/survivor-season-51-episode-11-recap/",
+  "https://entertainmentnow.com/survivor/jeff-probst-editing-delay-scenes/",
+  "https://www.yahoo.com/entertainment/tv/reviews/articles/survivor-jeff-probst-explains-idol-023022548.html"
+ ],
+ "doubleTribal": true
 }

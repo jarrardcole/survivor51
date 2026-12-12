@@ -1,0 +1,23 @@
+{
+ "ep": 11,
+ "title": "My Fangs Feel a Little Sharp Today",
+ "scores": {
+  "sharonda": { "survives": true, "immunityWin": true, "findAdvantage": true, "playAdvantage": true },
+  "jelly":    { "survives": true, "findAdvantage": true },
+  "devin":    { "survives": true },
+  "eric":     { "survives": true },
+  "mike":     { "survives": true },
+  "thien-an": { "survives": true },
+  "cristian": { "idolPocket": true }
+ },
+ "eliminated": [ { "id": "cristian", "type": "voted" } ],
+ "notes": "Aired Dec 2 (not pre-empted). Single Tribal. Opened with a flashback cut from Ep 10: Carter had handed Rob's idol to Cristian just before Ep 10 Tribal (Ep 10 corrected: Cristian findIdol +3, Carter no idolPocket). Sharonda won a draw to Exile, completed Lewis's post-chop challenge in half the time, earned Safety Without Choice (findAdvantage +3). Sharonda won individual immunity (+5; her 2nd), hamburger meal with Jelly and Devin. Devin handed his Ep 3 extra vote to Jelly for safekeeping (Jelly findAdvantage +3, Eric Ep 8 precedent). Tribal (all 7 attended): Sharonda played Safety Without Choice on Devin, who was safe but had to leave before the vote (playAdvantage +4: advantage took full effect; Devin attended Tribal and was not eliminated -> survives +3). Eric played Shot in the Dark: Not Safe (0). Jelly played the extra vote: no effect on the outcome (Cristian goes either way) -> no playAdvantage (Ep 5 standard). Cristian out 4-2 (Paramount+: Jelly, Mike, Thien An, Sharonda on Cristian; Cristian + Jelly's extra vote on Thien An; TVLine says the extra vote went on Cristian, which doesn't change points). Cristian left holding Rob/Carter's idol -> idolPocket -5. Juror 6.",
+ "sources": [
+  "https://www.paramountplus.com/sneak-peak/survivor-season-51-episode-11-recap/",
+  "https://en.wikipedia.org/wiki/Survivor_51",
+  "https://www.tvline.com/2335168/survivor-51-episode-11-cristian-chavez-exit-interview/",
+  "https://www.yahoo.com/entertainment/tv/reviews/articles/survivor-jeff-probst-explains-idol-023022548.html",
+  "https://www.cinemablend.com/television/survivor-51-worst-episode-strategy-history-cristian",
+  "https://digg.com/entertainment/ffpes6na"
+ ]
+}

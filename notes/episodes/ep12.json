@@ -1,0 +1,19 @@
+{
+ "ep": 12,
+ "title": "My Time Is Up",
+ "scores": {
+  "mike":     { "survives": true, "immunityWin": true },
+  "jelly":    { "survives": true },
+  "sharonda": { "survives": true },
+  "eric":     { "survives": true },
+  "devin":    { "survives": true }
+ },
+ "eliminated": [ { "id": "thien-an", "type": "voted" } ],
+ "notes": "Aired Dec 9 (not pre-empted). Single Tribal, final 6. Loved ones reward: Jelly won (first win), took her dad plus Mike and Sharonda (no points). Immunity: Mike +5 (3rd win, on his birthday; ball stacking on a wobbly beam, beat Thien An). Tribal (all 6): Thien An out 4-2 (Mike, Jelly, Sharonda, Eric on Thien An; Devin and Thien An on Eric). Juror 7. No idols or advantages found or played, no Shot in the Dark (Paramount+, Yahoo). Thien An held nothing known. Final five: Devin, Eric, Jelly, Mike, Sharonda. Finale Dec 16.",
+ "sources": [
+  "https://www.paramountplus.com/sneak-peak/survivor-season-51-episode-12-recap/",
+  "https://www.yahoo.com/entertainment/tv/articles/live-got-voted-off-survivor-020500661.html",
+  "https://en.wikipedia.org/wiki/Survivor_51",
+  "https://popheist.com/survivor-51x12-recap-my-time-is-up"
+ ]
+}

@@ -6,6 +6,7 @@
 //     "scores": { "rob": { "survives": true, "findIdol": true }, "jury": { "juryVotes": 2 } },
 //     "eliminated": [ { "id": "maggie", "type": "voted" } ],      // voted | medevac | quit | other
 //     "sources": ["https://..."] }
+// Optional "doubleTribal": true lets a castaway be both survived and eliminated (survived Tribal 1, out at Tribal 2).
 // Keys allowed in scores: survives findIdol playIdol findAdvantage playAdvantage makesMerge
 // idolPocket quit immunityWin firemaking juryVotes(number) soleSurvivor iconic
 const fs = require('fs');
@@ -31,7 +32,9 @@ const problems = [];
   });
   (data.eliminated || []).forEach(x => {
     if (!ids.has(x.id)) problems.push(`eliminated: unknown id "${x.id}"`);
-    if ((data.scores[x.id] || {}).survives) problems.push(`${x.id} is marked both eliminated and survived`);
+    // Double-Tribal ruling (Dec 2026): surviving the first Tribal earns +3 even if voted out at the second.
+    // Only allowed when the file says "doubleTribal": true.
+    if ((data.scores[x.id] || {}).survives && !data.doubleTribal) problems.push(`${x.id} is marked both eliminated and survived (set "doubleTribal": true if they survived an earlier Tribal that night)`);
   });
   if (problems.length) { console.error('NOT PUBLISHED — fix these:\n - ' + problems.join('\n - ')); process.exit(2); }
 
