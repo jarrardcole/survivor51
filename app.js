@@ -665,6 +665,8 @@
         '<h1>The ' + (lk === 'merge' ? 'merge draft' : 'draft') + ' is <em>' + (d.status === 'paused' ? 'paused' : 'on') + '</em></h1>' +
         '<p>' + (slot ? esc(playerName(L, slot.playerId)) + ' is on the clock · pick ' + (slot.n + 1) + ' of ' + Engine.totalSlots(d) : '') + '</p>' +
         '<div class="row"><a class="btn primary lg" href="#draft">Enter the draft room →</a></div>';
+    } else if (seasonWinner(v)) {
+      h += championHero(v);
     } else {
       var next = nextEpisode();
       var rows = Engine.standings(L, v.episodes);
@@ -695,6 +697,7 @@
     if (L.draft.status !== 'complete') h += spoilerBar(v);
     // The one thing a joined player still needs to do comes right after the hero.
     if (phase === 'open' && amIn()) h += '<div style="margin-top:18px">' + readinessCard(true) + '</div>';
+    if (seasonWinner(v)) h += podiumCard(v) + awardsCard();
     if (L.draft.status === 'complete') {
       if (amIn()) h += '<div style="margin-top:14px">' + youCard(v) + '</div>';
       h += thisWeekCard(v);
@@ -732,6 +735,85 @@
     h += '<button class="btn ghost" data-act="p_reset">Reset practice</button></div>';
     h += '<div class="row small" style="margin-top:12px"><span class="muted">Also try:</span><a href="' + esc(siteUrl('admin=practice', '#admin')) + '">Will’s admin view</a><span class="dim">·</span><a href="' + esc(siteUrl('tv')) + '" target="_blank" rel="noopener">TV view (for a big screen)</a><span class="dim">·</span><button class="btn sm ghost" data-act="copy" data-url="' + esc(S.me.token ? personalLink(S.me.token) : '') + '">Copy my practice link (open on your phone)</button></div>';
     return h + '</div>';
+  }
+
+  // ---------- Season over ----------
+  // The finale is scored (someone is Sole Survivor) and this viewer has watched it.
+  function seasonWinner(v) { return v.hidden ? null : Engine.soleSurvivorId(v.episodes); }
+
+  function championHero(v) {
+    var L = v.league;
+    var rows = Engine.standings(L, v.episodes);
+    var champs = rows.filter(function (r) { return r.rank === 1; });
+    var runner = rows[champs.length];
+    var sole = seasonWinner(v);
+    var names = champs.map(function (r) { return firstName(r.name); }).join(' & ');
+    setTimeout(confetti, 50);
+    return '<div class="eyebrow">Season 51 · Final standings</div>' +
+      '<div class="trophy" aria-hidden="true">🏆</div>' +
+      '<h1><em>' + esc(names) + '</em> ' + (champs.length > 1 ? 'share the crown' : 'wins Survivor: 🌈 Brooklyn') + '</h1>' +
+      '<p>' + champs[0].total + ' points' + (runner ? ', ' + (champs[0].total - runner.total) + ' ahead of ' + esc(shortName(runner.name)) : '') + '. ' +
+      'Sole Survivor: ' + ava(sole, 'xs', v) + ' <b>' + esc(CASTBY[sole].name) + '</b>. The tribe has spoken.</p>' +
+      '<div class="row"><a class="btn primary" href="#standings">Final standings</a><a class="btn" href="#draft">Teams</a><button class="btn ghost" data-act="confetti">🎉 Again</button></div>';
+  }
+
+  function podiumCard(v) {
+    var L = v.league;
+    var rows = Engine.standings(L, v.episodes).slice(0, 3);
+    if (rows.length < 3) return '';
+    var medal = ['🥇', '🥈', '🥉'];
+    var order = [1, 0, 2];
+    var h = '<div class="card podium-card"><div class="eyebrow" style="margin-bottom:12px">The podium</div><div class="podium">';
+    order.forEach(function (i) {
+      var r = rows[i];
+      var ro = Engine.roster(L, r.playerId);
+      var ids = ro.draft.concat(ro.merge.filter(function (id) { return ro.draft.indexOf(id) === -1; }));
+      h += '<div class="pod pod-' + (i + 1) + '" style="--pc:' + esc(r.color) + '">' +
+        '<div class="pod-medal">' + medal[r.rank - 1 > 2 ? 2 : r.rank - 1] + '</div>' +
+        '<div class="pod-name">' + esc(firstName(r.name)) + (isMe(r.playerId) ? ' <span class="you">YOU</span>' : '') + '</div>' +
+        '<div class="pod-team">' + ids.map(function (id) { return ava(id, 'xs', v); }).join('') + '</div>' +
+        '<div class="pod-block"><b>' + r.total + '</b><span>pts</span></div></div>';
+    });
+    h += '</div>';
+    if (machineOn(L)) {
+      var mt = Engine.machineTotal(L, v.episodes);
+      var all = Engine.standings(L, v.episodes);
+      var beat = all.filter(function (r) { return r.total > mt; }).length;
+      h += '<div class="small muted center" style="margin-top:12px">🤖 The Machine finished with <b>' + mt + '</b>. ' + beat + ' of ' + all.length + ' humans beat it.</div>';
+    }
+    return h + '</div>';
+  }
+
+  function awardsCard() {
+    var a = S.awards;
+    if (!a || !a.length) return '';
+    return '<div class="card awards"><div class="eyebrow" style="margin-bottom:10px">Season awards</div><div class="award-grid">' +
+      a.map(function (x) {
+        return '<div class="award"><div class="award-emoji">' + esc(x.emoji || '🏅') + '</div><div><div class="award-title">' + esc(x.title) + '</div>' +
+          '<div class="award-who">' + esc(x.playerName || '') + '</div><div class="tiny muted">' + esc(x.detail || '') + '</div></div></div>';
+      }).join('') + '</div></div>';
+  }
+
+  function confetti(force) {
+    if (S.confettiShown && !force) return;
+    S.confettiShown = true;
+    if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    var colors = ['#F2C14E', '#FF7A2F', '#A66BF0', '#F5D422', '#F0525A', '#3FC1A5', '#5ED9A0', '#F6EBDD'];
+    var box = document.createElement('div');
+    box.className = 'confetti';
+    for (var i = 0; i < 90; i++) {
+      var p = document.createElement('i');
+      p.style.left = (Math.random() * 100) + '%';
+      p.style.background = colors[i % colors.length];
+      p.style.animationDelay = (Math.random() * 1.2) + 's';
+      p.style.animationDuration = (2.6 + Math.random() * 2) + 's';
+      p.style.setProperty('--dx', (Math.random() * 160 - 80) + 'px');
+      p.style.setProperty('--rot', (Math.random() * 720 - 360) + 'deg');
+      if (i % 3 === 0) p.style.borderRadius = '50%';
+      box.appendChild(p);
+    }
+    document.body.appendChild(box);
+    setTimeout(function () { box.remove(); }, 5500);
   }
 
   function nextEpisode() {
@@ -774,9 +856,9 @@
     var back = rows[0].total - me.total;
     var place = (tied ? 'tied for ' : '') + ordinal(me.rank);
     var h = '<div class="card you-card" style="--pc:' + esc(me.color) + '"><div class="row" style="flex-wrap:nowrap;align-items:flex-start">' +
-      '<div class="grow"><div class="eyebrow" style="color:var(--muted)">' + (v.hidden ? 'Your team' : 'You’re ' + place) + '</div>' +
+      '<div class="grow"><div class="eyebrow" style="color:var(--muted)">' + (v.hidden ? 'Your team' : (seasonWinner(v) ? 'You finished ' : 'You’re ') + place) + '</div>' +
       (v.hidden ? '<div class="small muted" style="margin-top:2px">Points hidden until you’ve watched Episode ' + v.hidden + '.</div>'
-        : '<div class="you-line"><b>' + me.total + '</b> pts' + (me.rank === 1 ? (tied ? ' · tied at the top' : ' · leading') : ' · ' + back + ' back') + '</div>') + '</div>' +
+        : '<div class="you-line"><b>' + me.total + '</b> pts' + (me.rank === 1 ? (tied ? ' · tied at the top' : (seasonWinner(v) ? ' · 🏆 champion' : ' · leading')) : ' · ' + back + ' back') + '</div>') + '</div>' +
       '</div>' +
       '<div class="you-team">' + ids.map(function (id) {
         var c = CASTBY[id], s2 = st(v, id);
@@ -806,7 +888,7 @@
     var items = [];
     if (out.length) items.push('<div class="tw"><span class="tw-k">Went home</span><span class="tw-v">' + out.map(function (id) { return ava(id, 'xs', v) + ' <b>' + esc(CASTBY[id].shortName) + '</b>'; }).join(', ') + '</span></div>');
     if (best.length) items.push('<div class="tw"><span class="tw-k">Best week</span><span class="tw-v"><b>' + esc(best.map(function (g) { return firstName(g.r.name); }).join(', ')) + '</b> +' + top + '</span></div>');
-    if (hit.length) items.push('<div class="tw"><span class="tw-k">Lost a castaway</span><span class="tw-v">' + esc(hit.map(function (r) { return firstName(r.name); }).join(', ')) + '</span></div>');
+    if (hit.length && !seasonWinner(v)) items.push('<div class="tw"><span class="tw-k">Lost a castaway</span><span class="tw-v">' + esc(hit.map(function (r) { return firstName(r.name); }).join(', ')) + '</span></div>');
     if (!items.length) return '';
     return '<div class="card this-week"><div class="eyebrow" style="margin-bottom:8px">This week · Episode ' + ep + '</div>' + items.join('') + '</div>';
   }
@@ -1751,7 +1833,7 @@
       firemaking: 'Wins the fire-making challenge.',
       juryVotes: 'For each jury vote at the final Tribal.',
       soleSurvivor: 'Wins the season.',
-      iconic: 'Our league votes on this at the end.'
+      iconic: 'Not used in Season 51: we skipped the vote.'
     };
     h += '<div class="card flush" style="align-self:start"><div class="card-head"><h3>Scoring</h3><span class="muted small">same as Season 50</span></div><table class="mini-table"><tbody>' +
       Engine.SCORING.map(function (c) { return '<tr><td><b>' + esc(c.label) + '</b><div class="tiny dim">' + esc(explain[c.key] || '') + '</div></td><td class="num nowrap"><b style="color:' + (c.points < 0 ? 'var(--bad)' : 'var(--good)') + '">' + (c.points > 0 ? '+' : '') + c.points + (c.type === 'number' ? ' each' : '') + '</b></td></tr>'; }).join('') +
@@ -2169,6 +2251,7 @@
       case 'testsound': chime(); if (navigator.vibrate) navigator.vibrate(200); return;
       case 'notify': if (window.Notification) Notification.requestPermission().then(function () { render(); }); return;
       case 'watched': markWatched(Number(t.dataset.ep)); return;
+      case 'confetti': confetti(true); return;
       case 'notes': S.notesEp = Number(t.dataset.ep); render(); return;
       case 'readmore': S.notesOpen = S.notesOpen || {}; S.notesOpen[t.dataset.ep] = true; render(); return;
       case 'teamsview': S.teamsView = t.dataset.v; render(); return;
@@ -2345,6 +2428,9 @@
     setTimeout(function () { if (!S.data) render(); }, 5200);   // switch to the "still connecting" message
     route();
     poll();
+    // Season awards (written with the final Commissioner's Notes). Optional: the homepage works without them.
+    if (!PRACTICE) fetch('notes/season-awards.json', { cache: 'no-store' }).then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (a) { if (a && a.length) { S.awards = a; if (S.route === 'home' && S.data) render(); } }).catch(function () {});
     if (S.adminKey) {
       apiPost({ action: 'admin', key: S.adminKey, op: 'whoami' }).then(function () {
         S.isAdmin = true; redraw(S.route);
