@@ -1,7 +1,7 @@
 # Survivor: 🌈 Brooklyn (Survivor 51 Fantasy League)
 
 Status: Active
-Next: Season complete (Dec 19): finale scored, Jim Frisch champion, final notes published. No iconic vote this season. Archive after the season-finale homepage ships.
+Next: Season complete (Dec 19). Jim Frisch champion; finale homepage (podium, awards) live. Weekly task paused. Move to archive/ when Jarrard says so.
 
 ## What it is
 Season 51 of the friends' Survivor fantasy league (Season 50 lives in `fun/survivor-draft`, repo `survivor50`).
