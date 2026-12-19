@@ -1,7 +1,7 @@
 # Survivor: 🌈 Brooklyn (Survivor 51 Fantasy League)
 
 Status: Active
-Next: Episodes 2–12 scored and written up (Dec 12). Finale Dec 16: score it, then the iconic vote.
+Next: Season complete (Dec 19): finale scored, Jim Frisch champion, final notes published. No iconic vote this season. Archive after the season-finale homepage ships.
 
 ## What it is
 Season 51 of the friends' Survivor fantasy league (Season 50 lives in `fun/survivor-draft`, repo `survivor50`).
@@ -86,6 +86,7 @@ Automated by the scheduled task `survivor-51-weekly-scoring` (~/.claude/schedule
 - **Double Tribal:** surviving the first Tribal earns survives +3 even if voted out at the second (Carter, Ep 10). The episode file sets `"doubleTribal": true`.
 - **Hidden handoffs revealed later:** Carter gave Rob's idol to Cristian before Ep 10's Tribal (shown in Ep 11). Carter: no −5. Cristian: findIdol +3 in Ep 10, idolPocket −5 when voted out in Ep 11. Always re-check last week's idol/advantage calls against the new episode.
 - **Safety Without Choice** used on someone and it works (they're safe and lose their vote) → playAdvantage +4 (Sharonda, Ep 11; confirmed by Jarrard Dec 12, matches Fantasy Survivor Game).
+- **Finale (Ep 13, one episode):** F5 Tribal survivors +3 (once). Fire-making loser eliminated as `other`; since she survived the F5 Tribal the file sets `doubleTribal`. Non-winning finalists are also marked eliminated (`other`) so the Sole Survivor is the only active castaway. juryVotes set for every finalist, including 0. No iconic vote this season (Jarrard).
 
 ## "You're up" emails (added Nov 5, 2026)
 - Opt-in per draft: `draft.emailTurns` (admin op `email_turns` {kind, on}); off by default. `notify_current` resends.

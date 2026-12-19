@@ -1,0 +1,24 @@
+{
+ "ep": 13,
+ "title": "Heavy Is the Head That Wears the Crown",
+ "doubleTribal": true,
+ "scores": {
+  "sharonda": { "survives": true, "immunityWin": true, "juryVotes": 9, "soleSurvivor": true },
+  "eric":     { "survives": true, "immunityWin": true, "juryVotes": 0 },
+  "devin":    { "survives": true, "firemaking": true, "juryVotes": 0 },
+  "jelly":    { "survives": true }
+ },
+ "eliminated": [
+  { "id": "mike",  "type": "voted" },
+  { "id": "jelly", "type": "other" },
+  { "id": "devin", "type": "other" },
+  { "id": "eric",  "type": "other" }
+ ],
+ "notes": "Aired Wed Dec 16 as one three-hour finale, numbered Episode 13 (Wikipedia lists 13 episodes; TVLine calls it a single episode 13). Re-checked Ep 12: no late idol/advantage reveals, nothing to correct. Reward: Sharonda (took Jelly), no points. F5 immunity: Sharonda +5 (her 3rd win). F5 Tribal (all 5): Mike out 4-1 (Sharonda, Devin, Jelly among the majority per TVLine/IBTimes). Sharonda, Devin, Eric, Jelly survive +3 (one survives per episode). F4 immunity: Eric +5 (his first). Eric took Sharonda to the final three; Devin beat Jelly at fire (+5) after a record-long fire-making that had to be reset. Jelly out (fire, type other); she had survived the F5 Tribal, so doubleTribal is set. No idols or advantages played (IBTimes; none in TVLine/Wikipedia). Final Tribal: Sharonda 9-0-0 over Devin and Eric (Wikipedia, TVLine, HollywoodLife, IBTimes): juryVotes 9/0/0, Sharonda soleSurvivor +20. Brady left the jury (injury), so 9 jurors. Devin and Eric marked eliminated (type other) so the winner is the only castaway left active. No iconic vote this season (Jarrard's call). No winner bet hit: nobody bet on Sharonda.",
+ "sources": [
+  "https://tvline.com/2348859/survivor-51-finale-recap-episode-13-sharonda-wins/",
+  "https://en.wikipedia.org/wiki/Survivor_51",
+  "https://hollywoodlife.com/2026/12/17/survivor-51-winner-finale-recap/",
+  "https://www.ibtimes.com.au/sharonda-cox-wins-survivor-51-perfect-game-1880838"
+ ]
+}
